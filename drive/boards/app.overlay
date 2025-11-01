@@ -1,0 +1,221 @@
+#include <zephyr/dt-bindings/sensor/qdec_stm32.h>
+/{
+	pwmmotors {
+		compatible = "pwm-motors";
+		sabertooth1_1: pwm_1 {
+			pwms  = <&pwm2 1 PWM_MSEC(20) (PWM_POLARITY_NORMAL)>;
+			min-pulse = <PWM_USEC(1100)>;
+			max-pulse = <PWM_USEC(1900)>;
+		};
+		sabertooth1_2: pwm_2 {
+			pwms  = <&pwm2 2 PWM_MSEC(20) (PWM_POLARITY_NORMAL)>;
+			min-pulse = <PWM_USEC(1100)>;
+			max-pulse = <PWM_USEC(1900)>;
+		};
+		cytron1_1: pwm_3 {
+			pwms  = <&pwm2 3 PWM_MSEC(20) (PWM_POLARITY_NORMAL)>;
+			min-pulse = <PWM_USEC(1100)>;
+			max-pulse = <PWM_USEC(1900)>;
+		};
+		cytron1_2: pwm_4 {
+			pwms  = <&pwm2 4 PWM_MSEC(20) (PWM_POLARITY_NORMAL)>;
+			min-pulse = <PWM_USEC(1100)>;
+			max-pulse = <PWM_USEC(1900)>;
+		};
+		roboclaw_1: pwm_5 {
+			pwms  = <&pwm4 1 PWM_MSEC(20) (PWM_POLARITY_NORMAL)>;
+			min-pulse = <PWM_USEC(1100)>;
+			max-pulse = <PWM_USEC(1900)>;
+		};
+		roboclaw_2: pwm_6 {
+			pwms  = <&pwm4 2 PWM_MSEC(20) (PWM_POLARITY_NORMAL)>;
+			min-pulse = <PWM_USEC(1100)>;
+			max-pulse = <PWM_USEC(1900)>;
+		};
+		servo_1: pwm_7 {
+			pwms  = <&pwm4 3 PWM_MSEC(20) (PWM_POLARITY_NORMAL)>;
+			min-pulse = <PWM_USEC(500)>;
+			max-pulse = <PWM_USEC(2500)>;
+		};
+		servo_2: pwm_8 {
+			pwms  = <&pwm3 1 PWM_MSEC(20) (PWM_POLARITY_NORMAL)>;
+			min-pulse = <PWM_USEC(500)>;
+			max-pulse = <PWM_USEC(2500)>;
+		};
+		servo_3: pwm_9 {
+			pwms  = <&pwm3 2 PWM_MSEC(20) (PWM_POLARITY_NORMAL)>;
+			min-pulse = <PWM_USEC(500)>;
+			max-pulse = <PWM_USEC(2500)>;
+		};
+		servo_4: pwm_10 {
+			pwms  = <&pwm13 1 PWM_MSEC(20) (PWM_POLARITY_NORMAL)>;
+			min-pulse = <PWM_USEC(500)>;
+			max-pulse = <PWM_USEC(2500)>;
+		};
+		cycloidal_1: pwm_11 {
+			pwms  = <&pwm15 1 PWM_MSEC(20) (PWM_POLARITY_NORMAL)>;
+			min-pulse = <PWM_USEC(500)>;
+			max-pulse = <PWM_USEC(2500)>;
+		};
+		cycloidal_2: pwm_12 {
+			pwms  = <&pwm15 2 PWM_MSEC(20) (PWM_POLARITY_NORMAL)>;
+			min-pulse = <PWM_USEC(500)>;
+			max-pulse = <PWM_USEC(2500)>;
+		};
+	};
+	steppermotors { 
+		compatible = "stepper-motors"; 
+		stepper_motor_1: motor_1 { 
+			label = "Turn Table"; 
+			dir-gpios = <&gpioe 13 GPIO_ACTIVE_LOW>; 
+			step-gpios = <&gpiof 11 GPIO_ACTIVE_LOW>;
+		};
+	
+		stepper_motor_2: motor_2 {
+			label = "First Link"; 
+			dir-gpios = <&gpiob 7 GPIO_ACTIVE_LOW>;   
+			step-gpios = <&gpioc 0 GPIO_ACTIVE_LOW>;
+		};
+	
+		stepper_motor_3: motor_3 { 
+			label = "Second Link";
+			dir-gpios = <&gpiog 14 GPIO_ACTIVE_HIGH>; 
+			step-gpios = <&gpiob 1 GPIO_ACTIVE_LOW>; 
+		};
+		stepper_motor_4: motor_4 { 
+			label = "Pitch";
+			dir-gpios = <&gpioa 8 GPIO_ACTIVE_LOW>;
+			step-gpios = <&gpiog 12 GPIO_ACTIVE_LOW>;
+		};
+		stepper_motor_5: motor_5 { 
+			label = "Roll";
+			dir-gpios = <&gpiog 9 GPIO_ACTIVE_LOW>;
+			step-gpios = <&gpiod 15 GPIO_ACTIVE_LOW>;
+		};
+	};
+
+	aliases {
+			latte-panda-uart = &cdc_acm_uart0; 
+			telemetry-uart = &usart2;
+      magnetometer = &lsm9ds1_mag;
+      imu = &lsm9ds1_imu; 
+			sbus-uart = &usart6;
+     			gps-uart = &usart3;
+			imu-uart = &uart7; 
+			stepper-motor1 = &stepper_motor_1; 
+			stepper-motor2 = &stepper_motor_2; 
+			stepper-motor3 = &stepper_motor_3;
+			stepper-motor4 = &stepper_motor_4; 
+			stepper-motor5 = &stepper_motor_5;
+	};
+	chosen {
+		zephyr,console = &cdc_acm_uart0;
+		zephyr,shell-uart = &usart2;
+	};
+};
+
+&usart6 {
+	pinctrl-0 = <&usart6_tx_pc6 &usart6_rx_pc7>;
+	pinctrl-names= "default";
+	status = "okay";
+	current-speed = <100000>;
+};
+
+&usart2 {
+        pinctrl-0 = <&usart2_tx_pd5 &usart2_rx_pd6>;
+        pinctrl-names= "default";
+        status = "okay";
+        current-speed = <57600>;
+};
+
+&usart3{
+	pinctrl-0 = <&usart3_tx_pb10 &usart3_rx_pb11>;
+	pinctrl-names = "default";
+	status = "okay";
+	current-speed = <230400>;
+};
+
+&uart7 {
+	pinctrl-0 = <&uart7_tx_pa15 &uart7_rx_pb3>;
+	pinctrl-names = "default";
+	status = "okay";
+	current-speed = <9600>;
+};
+
+&zephyr_udc0 {
+	cdc_acm_uart0: cdc_acm_uart0 {
+		compatible = "zephyr,cdc-acm-uart";
+		status = "okay";
+		current-speed = <9600>;
+	};
+};
+
+&timers2 {
+	status = "okay";
+	st,prescaler = <5599>;
+	pwm2: pwm {
+		status = "okay";
+		pinctrl-0 = <&tim2_ch1_pa0 &tim2_ch2_pa1 &tim2_ch3_pa2 &tim2_ch4_pa3>;
+		pinctrl-names = "default";
+	};
+};
+
+&timers4 {
+	status = "okay";
+	st,prescaler = <5599>;
+	pwm4: pwm {
+		status = "okay";
+		pinctrl-0 = <&tim4_ch1_pd12 &tim4_ch2_pd13 &tim4_ch3_pd14>;
+		pinctrl-names = "default";
+	};
+};
+
+&timers3 {
+	status = "okay";
+	st,prescaler = <5599>;
+
+	pwm3: pwm {
+		status = "okay";
+		pinctrl-0 = <&tim3_ch1_pb4 &tim3_ch2_pb5>;
+		pinctrl-names = "default";
+	};
+};
+
+&timers13 {
+	status = "okay";
+	st,prescaler = <5599>;
+
+	pwm13: pwm {
+		status = "okay";
+		pinctrl-0 = <&tim13_ch1_pa6>;
+		pinctrl-names = "default";
+	};
+};
+
+&timers15 {
+	status = "okay";
+	st,prescaler = <5599>; 
+      
+	pwm15: pwm {
+		status = "okay"; 
+		pinctrl-0 = <&tim15_ch1_pc12 &tim15_ch2_pe6>;
+		pinctrl-names = "default"; 
+	};
+};
+
+&i2c1 {
+	status = "okay"; 
+	pinctrl-0 = <&i2c1_scl_pb6 &i2c1_sda_pb9>;
+	pinctrl-names = "default"; 
+	clock-frequency = <I2C_BITRATE_STANDARD>; 
+  lsm9ds1_imu: lsm9ds1@6b {
+        compatible = "st,lsm9ds1";
+        reg = <0x6b>;
+        status = "okay";
+    }; 
+  lsm9ds1_mag: lsm9ds1@1e {
+        compatible = "st,lsm9ds1_mag";
+        reg = <0x1e>;
+        status = "okay";
+    }; 
+};
